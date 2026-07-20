@@ -39,16 +39,16 @@ class GTKDefaultLoginPageDelegate extends GTKHTMLPage
             </div>
         <?php endif; ?>
                 
-        <form action="/auth/login.php" method="post">
+        <form action="/auth/login.php" method="post" autocomplete="off">
 			<table>
             <tr>
             <td><label for="user_id"><?php echo Glang::get("login_form/id"); ?></label>
-            <td><input type="text" name="user_id" id="user_id">
+            <td><input type="text" name="user_id" id="user_id" autocomplete="off" autocapitalize="off" spellcheck="false">
 			</tr>
                 
             <tr>
             <td><label for="password"><?php echo Glang::get("login_form/password"); ?></label>
-        	<td><input type="password" name="password" id="password">
+        	<td><input type="password" name="password" id="password" autocomplete="new-password">
 			</tr>
 			</table>
                 
