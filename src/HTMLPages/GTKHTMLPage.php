@@ -172,6 +172,8 @@ class GTKHTMLPage
 	public $env;
 
 	public $allowsCache = false;
+	// Solo para páginas que no escriben en $_SESSION después de autorizar: lo escrito luego se pierde sin aviso.
+	public bool $liberarSesionTrasAutorizar = false;
 	
 	public $didSearchForCurrentUser;
 	public $didSearchForCurrentSession;
@@ -629,8 +631,8 @@ class GTKHTMLPage
 
 		$html = null;
 		
-		// Debug: verificar template antes de renderizar (activado temporalmente)
-		$debugRender = true;
+		// Debug: verificar template antes de renderizar
+		$debugRender = false;
 		if ($debugRender) {
 			error_log("DEBUG render - template antes de render: " . ($this->template ?? 'NULL'));
 			error_log("DEBUG render - class: " . get_class($this));
@@ -676,6 +678,12 @@ class GTKHTMLPage
 		if (!$this->isAuthorized())
 		{
 			return $this->handleNotAuthorized();
+		}
+
+		// El lock del archivo de sesión dura hasta el fin del request: en páginas lentas encola las demás pestañas y AJAX del usuario.
+		if ($this->liberarSesionTrasAutorizar && session_status() === PHP_SESSION_ACTIVE)
+		{
+			session_write_close();
 		}
 
 		// die("Will process get");
