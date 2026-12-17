@@ -58,14 +58,11 @@ class AllDataSourceRenderer extends GTKHTMLPage
 
 	public function count()
 	{
-		if ($this->_count != null)
+		if ($this->_count === null)
 		{
-			return $this->_count;
+			$this->_count = $this->queryObject()->count();
 		}
-		else
-		{
-			return $this->queryObject()->count();
-		}
+		return $this->_count;
 	} 
 	
 
